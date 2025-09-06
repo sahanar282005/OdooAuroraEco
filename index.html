@@ -1,17 +1,83 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EcoFinds Mobile</title>
-  <link rel="icon" href="assets/logo.png">
+  <link rel="icon" href="{% static 'assets/logo.png' %}">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#e9decb',
+            ink: '#0e1c14',
+            muted: '#475347',
+            green: '#2f7e55',
+            'green-2': '#3f9b6b',
+            chip: '#f4ecde',
+            line: '#d8ccb8',
+            card: '#fff',
+            dark: '#0f0f0f',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-  <div class="phone">
-    <div id="screen" class="screen"></div>
+<body class="flex items-center justify-center min-h-screen bg-bg font-poppins">
+
+<div class="phone w-full max-w-[420px] h-[820px] bg-bg rounded-3xl border-8 border-gray-800 shadow-2xl flex flex-col overflow-hidden">
+
+  <div id="screen" class="screen flex-1 flex flex-col relative p-4">
+
+    <!-- Onboarding -->
+    <div id="onboarding" class="flex flex-col items-center justify-center h-full text-center space-y-6">
+      <img src="{% static 'assets/eco.jpeg' %}" class="w-30 h-30 mx-auto">
+
+      <h1 class="text-3xl font-bold text-ink">Welcome to EcoFinds</h1>
+      <p class="text-muted text-lg px-6">Discover eco-friendly products for your home and lifestyle.</p>
+      <button id="startBtn" class="w-3/4 py-3 rounded-xl font-bold text-white bg-dark hover:bg-green-2 transition-transform active:translate-y-1 active:brightness-90">
+        Get Started
+      </button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="hidden flex flex-col items-center justify-center h-full text-center space-y-4">
+      <h1 class="text-2xl font-bold text-ink">Login</h1>
+      <input type="text" id="username" placeholder="Username" class="w-3/4 px-4 py-2 rounded-xl border border-line focus:outline-none">
+      <input type="password" id="password" placeholder="Password" class="w-3/4 px-4 py-2 rounded-xl border border-line focus:outline-none">
+      <button id="loginBtn" class="w-3/4 py-3 rounded-xl font-bold text-white bg-dark hover:bg-green-2">Login</button>
+      <p id="loginError" class="text-red-500 hidden">Invalid credentials, try again.</p>
+    </div>
+
+    <!-- Home -->
+    <div id="home" class="hidden flex flex-col h-full">
+      <!-- Product Form (Add / Update) -->
+      <form id="productForm" class="flex flex-col gap-2 mb-4" enctype="multipart/form-data">
+        <input type="hidden" id="productId">
+        <input type="text" id="productTitle" placeholder="Product Name" class="w-full px-4 py-2 rounded-xl border border-line focus:outline-none">
+        <input type="number" id="productPrice" placeholder="Price" class="w-full px-4 py-2 rounded-xl border border-line focus:outline-none">
+        <input type="file" id="productImage" class="w-full">
+        <button type="submit" class="w-full py-2 rounded-xl font-bold text-white bg-green-2 hover:bg-green-600">Add / Update Product</button>
+      </form>
+
+      <!-- Search -->
+      <input type="text" placeholder="Search products..." id="searchInput" class="w-full px-4 py-2 rounded-xl border border-line mb-4 focus:outline-none focus:ring-2 focus:ring-green-2">
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-2 gap-3 flex-1 overflow-y-auto" id="grid">
+        <!-- JS will inject products here -->
+      </div>
+    </div>
+
   </div>
-  <script src="app.js"></script>
+</div>
+
+<script src="{% static 'app.js' %}"></script>
 </body>
 </html>
